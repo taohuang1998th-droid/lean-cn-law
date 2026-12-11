@@ -554,3 +554,15 @@
 | 《民法典》第278条 | 将名册得到的两个维度交给已有的参与和同意门槛。100名等面积业主中35赞同、25反对、40未回，按不计参与、随多数、视为弃权得到参与/同意60/35、100/75、100/35。 | `decision`、`three_renewal_tallies` |
 
 每个专有部分有一张纸票。“随多数”仅在同一意见按已表态的业主人数、专有面积及原始纸票张数都严格过半时给出结果。一位业主的三套房各1面积单位并均投反对，另两位各10面积单位并投赞成。赞成在人头和面积上占优，票张却为2比3，随多数返回待核。平票、三种口径分歧或其他未明条件均须依实际规则解释。该限定是计算的适用范围。第278条的数量结果不能证明决议效力。在假设算例中，所有明示票均有效，所有未回票均已有效送达，续聘事项不涉特别程序。原议题另列的海悦花园案涉及2021年业主表决，上海二中院案号为（2022）沪02民初16号。2026年市级示范文本仅供依法采用其选项的小区使用。[东莞条例（2024年6月1日施行）](https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml) · [沪房物业〔2026〕85号及附件](https://fgj.sh.gov.cn/wyglgw/20260625/f2fddba1721d4bb89b37deeef47248a7.html) · [模型](../CnLaw/Semantics/OwnersBallots.lean) · [原议题 #174](https://github.com/lean-cn-law/lean-cn-law/issues/174)
+
+## 租赁期限与转租
+
+| 条款 | 已查明的事实与计算结果 | Lean 定理 |
+|---|---|---|
+| 705 | 固定租期截至约定末日与二十年上限中的较早者。期满续订的，从续订之日另算。 | `term_end_spec`、`renewal_excess_only` |
+| 707 | 恰好六个月即应书面订立。未书面订立且期限无法确定时，视为不定期租赁。 | `writing_threshold`、`unwritten_indefinite_iff`、`invalid_term_dates` |
+| 716 | 经同意转租，原合同继续有效，第三人造成租赁物损失时由承租人赔偿。未经同意转租，出租人可以解除合同。 | `sublet_effects`、`consent_resolution` |
+| 717 | 已获同意、期限已知且出租人与承租人无其他约定时，超出剩余租期的部分对出租人无约束力。另有约定须审查其内容。 | `sublet_term_domain`、`sublet_term_partition`、`eight_months_remaining` |
+| 718 | 从出租人知道或应当知道转租时起算，末日截止时刻仍可异议。已核实期满无异议形成的同意可用于第716、717条。证据未知时保留待查。 | `deemed_consent_silent`、`deemed_consent_objection`、`deemed_consent_domain`、`unknown_objection_record`、`silent_sublet` |
+
+固定租期按公历日序核定二十年和六个月的界点。第718条另按知情时点核定末日及截止时刻，适用第203条的节假日与业务时间规则。观察时点、首次有效异议及截止时刻须用同一时间单位，必要时精确到日内。异议记录分为未知、截至观察时无异议和已查明首次异议。缺少事实或时序矛盾时返回待查。[合同编原文](../corpus/civil_code_contracts.md) · [总则编第200–204条](../corpus/civil_code_general.md) · [模型与证明](../CnLaw/Semantics/LeaseTerms.lean)

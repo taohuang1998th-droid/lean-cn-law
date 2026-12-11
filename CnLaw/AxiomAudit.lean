@@ -535,6 +535,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractDeposit.excess_not_doubled
 #print axioms CnLaw.Semantics.ContractDeposit.relief_comparison_excludes_principal
 
+#print axioms CnLaw.Semantics.LeaseTerms.term_end_spec
+#print axioms CnLaw.Semantics.LeaseTerms.renewal_excess_only
+#print axioms CnLaw.Semantics.LeaseTerms.writing_threshold
+#print axioms CnLaw.Semantics.LeaseTerms.invalid_term_dates
+#print axioms CnLaw.Semantics.LeaseTerms.unwritten_indefinite_iff
+#print axioms CnLaw.Semantics.LeaseTerms.sublet_effects
+#print axioms CnLaw.Semantics.LeaseTerms.sublet_term_domain
+#print axioms CnLaw.Semantics.LeaseTerms.sublet_term_partition
+#print axioms CnLaw.Semantics.LeaseTerms.deemed_consent_silent
+#print axioms CnLaw.Semantics.LeaseTerms.deemed_consent_objection
+#print axioms CnLaw.Semantics.LeaseTerms.deemed_consent_domain
+#print axioms CnLaw.Semantics.LeaseTerms.unknown_objection_record
+#print axioms CnLaw.Semantics.LeaseTerms.consent_resolution
+#print axioms CnLaw.Semantics.LeaseTerms.silent_sublet
+#print axioms CnLaw.Semantics.LeaseTerms.eight_months_remaining
+
 -- Civil Code ordinary payment allocation: separate Articles 560 and 561 models
 #print axioms CnLaw.Semantics.ContractDebtAllocation.allocationFor_supported_iff
 #print axioms CnLaw.Semantics.ContractDebtAllocation.agreement_requires_review
