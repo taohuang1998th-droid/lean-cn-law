@@ -302,6 +302,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.Succession.art1124_silence_asymmetry
 #print axioms CnLaw.Semantics.Succession.art1128_subrogation_depth_asymmetry
 
+#print axioms CnLaw.Semantics.EstateDebts.ownership_domain
+#print axioms CnLaw.Semantics.EstateDebts.ownership_conserved
+#print axioms CnLaw.Semantics.EstateDebts.default_spouse_half
+#print axioms CnLaw.Semantics.EstateDebts.qualified_reserve_iff
+#print axioms CnLaw.Semantics.EstateDebts.reserve_requires_both_conditions
+#print axioms CnLaw.Semantics.EstateDebts.accepting_heir_limits
+#print axioms CnLaw.Semantics.EstateDebts.protected_receipt
+#print axioms CnLaw.Semantics.EstateDebts.renunciation_needs_confirmation
+#print axioms CnLaw.Semantics.EstateDebts.cash_legacy_exact_limit
+#print axioms CnLaw.Semantics.EstateDebts.reserved_cash_legacy
+#print axioms CnLaw.Semantics.EstateDebts.mixed_domain
+#print axioms CnLaw.Semantics.EstateDebts.mixed_priority_and_shares
+#print axioms CnLaw.Semantics.EstateDebts.mixed_conservation
+#print axioms CnLaw.Semantics.EstateDebts.mixed_individual_cap
+#print axioms CnLaw.Semantics.EstateDebts.mixed_cash_example
+
 -- Enterprise Bankruptcy Law semantics & patch theorems
 #print axioms CnLaw.Semantics.Bankruptcy.div_add_div_le_add_div
 #print axioms CnLaw.Semantics.Bankruptcy.secured_claim_split_conserved

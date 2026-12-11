@@ -133,6 +133,12 @@ def main : IO Unit := do
   for (who, sh) in out.firstOrderShares do
     IO.println s!"      * {who}: {formatFrac sh}"
   IO.println s!"      * 分配总和: {formatFrac (Frac.sum (out.firstOrderShares.map Prod.snd))}（Lean 4 已证对任意家庭结构恒等于 1/1）"
+  let some charges := CnLaw.Semantics.EstateDebts.mixedSettlement true 90_000_000 60_000_000 [30_000_000, 30_000_000]
+    | throw (IO.userError "已确认的混合继承算例应适用第1163条")
+  let [willShare, legacyShare] := charges.laterNumerators
+    | throw (IO.userError "本例应包含遗嘱继承和遗赠两笔所得")
+  IO.println "    - 第1163条：法定继承所得60万元，遗嘱继承与遗赠各30万元，应清偿税债90万元。"
+  IO.println s!"      * 法定继承先清偿 {formatFen charges.intestatePaid}，遗嘱继承和遗赠分别负担 {formatExactFen willShare charges.denominator}、{formatExactFen legacyShare charges.denominator}。"
 
   IO.println ""
   IO.println "[5] 专题四：《企业破产法》清偿顺位守恒与表决门槛核验"
